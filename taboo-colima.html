@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Sex Shop Boutique">
+  <title>TABOO :: Free Love Boutique</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:    #fdf5ec;
+      --cream-dk: #f5e9d8;
+      --gold-lt:  #e8c96b;
+      --gold:     #c9952a;
+      --gold-dk:  #a87320;
+      --brown:    #5c3d1e;
+      --brown-md: #8b6340;
+      --brown-lt: #b89070;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--cream);
+      font-family: 'Josefin Sans', sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 48px 20px 64px;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 40px,
+          rgba(139,99,64,.03) 40px,
+          rgba(139,99,64,.03) 41px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeUp .9s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .top-ornament {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .top-ornament .line      { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold)); }
+    .top-ornament .line.right{ background: linear-gradient(to left, transparent, var(--gold)); }
+    .top-ornament .diamond   { width: 7px; height: 7px; border: 1.5px solid var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+
+    /* Avatar */
+    .avatar-wrap {
+      position: relative;
+      margin-bottom: 22px;
+    }
+    .avatar-ring {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(var(--gold-dk) 0deg, var(--gold-lt) 90deg, var(--gold-dk) 180deg, var(--gold-lt) 270deg, var(--gold-dk) 360deg);
+      animation: spin 8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .avatar-ring-inner {
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      background: var(--cream);
+    }
+    .avatar {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      position: relative; z-index: 1;
+      display: block;
+    }
+    .avatar-placeholder {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--gold-dk), var(--gold-lt));
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem; font-weight: 300;
+      color: var(--cream); letter-spacing: 2px;
+    }
+
+    /* Brand */
+    .brand {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 2.4rem; font-weight: 600;
+      letter-spacing: 10px; text-transform: uppercase;
+      text-align: center; line-height: 1;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, var(--brown) 0%, var(--gold-dk) 50%, var(--brown) 100%);
+      background-size: 200%;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 5s ease infinite;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 100% center; }
+      50%  { background-position:   0% center; }
+      100% { background-position: 100% center; }
+    }
+
+    .tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 1rem; font-weight: 300;
+      color: var(--brown-md); letter-spacing: 2px;
+      text-align: center; margin-bottom: 14px;
+    }
+
+    .address {
+      font-size: 0.6rem; font-weight: 400;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--brown-lt); text-align: center;
+      line-height: 2; margin-bottom: 36px;
+    }
+
+    .divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold) 30%, var(--gold-lt) 50%, var(--gold) 70%, transparent);
+      margin-bottom: 32px;
+      position: relative;
+    }
+    .divider::after {
+      content: '✦';
+      position: absolute; right: 0; top: 50%;
+      transform: translateY(-50%);
+      font-size: 10px; color: var(--gold); line-height: 1;
+    }
+
+    /* Buttons */
+    .links { width: 100%; display: flex; flex-direction: column; gap: 11px; }
+
+    .btn {
+      display: flex; align-items: center; gap: 16px;
+      padding: 15px 22px;
+      border-radius: 0;
+      text-decoration: none;
+      font-size: 0.68rem; font-weight: 400;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--brown);
+      background: transparent;
+      border: 1px solid rgba(201,149,42,.35);
+      position: relative; overflow: hidden;
+      transition: all .35s ease;
+      animation: fadeUp .8s ease both;
+    }
+    .btn::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(232,201,107,.12), rgba(201,149,42,.08));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s ease;
+    }
+    .btn:hover::before { transform: scaleX(1); }
+    .btn:hover { border-color: var(--gold); transform: translateX(5px); color: var(--gold-dk); }
+    .btn::after {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(to bottom, var(--gold-lt), var(--gold-dk));
+      opacity: 0; transition: opacity .3s ease;
+    }
+    .btn:hover::after { opacity: 1; }
+
+    .btn-icon {
+      width: 26px; height: 26px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold-dk); position: relative; z-index: 1;
+      transition: color .3s;
+    }
+    .btn:hover .btn-icon { color: var(--gold); }
+    .btn-icon svg { width: 19px; height: 19px; }
+    .btn-label { position: relative; z-index: 1; }
+
+    .btn-catalog {
+      background: linear-gradient(135deg, rgba(201,149,42,.10), rgba(232,201,107,.07));
+      border-color: rgba(201,149,42,.55);
+      color: var(--gold-dk);
+    }
+    .btn-catalog .btn-icon { color: var(--gold); }
+    .btn-catalog:hover { background: linear-gradient(135deg, rgba(201,149,42,.22), rgba(232,201,107,.15)); color: var(--brown); }
+
+    .btn:nth-child(1){animation-delay:.15s}
+    .btn:nth-child(2){animation-delay:.23s}
+    .btn:nth-child(3){animation-delay:.31s}
+    .btn:nth-child(4){animation-delay:.39s}
+    .btn:nth-child(5){animation-delay:.47s}
+
+    .footer-ornament {
+      margin-top: 42px; width: 100%;
+      display: flex; flex-direction: column; align-items: flex-end;
+    }
+    .footer-line {
+      width: 70%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold));
+      margin-bottom: 4px;
+    }
+    .footer-curl { font-size: 1.4rem; color: var(--gold); line-height: 1; font-family: Georgia, serif; }
+    .footer-text {
+      margin-top: 20px; font-size: 0.55rem;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--brown-lt); text-align: center; opacity: .7; width: 100%;
+    }
+
+    /* Mobile */
+    @media (max-width: 480px) {
+      body { padding: 32px 16px 52px; }
+      .brand { font-size: 2rem; letter-spacing: 8px; }
+      .tagline { font-size: .9rem; }
+      .address { font-size: 0.56rem; letter-spacing: 1.5px; }
+      .btn { padding: 14px 18px; font-size: .64rem; letter-spacing: 2.5px; }
+      .btn-icon svg { width: 17px; height: 17px; }
+    }
+    @media (max-width: 360px) {
+      .brand { font-size: 1.7rem; letter-spacing: 6px; }
+      .btn { font-size: .6rem; letter-spacing: 2px; padding: 13px 15px; }
+    }
+    @media (hover: none) {
+      .btn { min-height: 52px; }
+      .btn:hover { transform: none; }
+      .btn:active { transform: translateX(5px); border-color: var(--gold); color: var(--gold-dk); }
+      .btn:active::before { transform: scaleX(1); }
+      .btn:active::after  { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="top-ornament">
+    <span class="line"></span>
+    <span class="diamond"></span>
+    <span class="line right"></span>
+  </div>
+
+  <div class="avatar-wrap">
+    <div class="avatar-ring"></div>
+    <div class="avatar-ring-inner"></div>
+    <!--
+      PARA AGREGAR TU LOGO:
+      1. Guarda tu imagen como logo.jpg en la misma carpeta
+      2. Descomenta: <img src="logo.jpg" alt="TABOO Colima" class="avatar" />
+      3. Elimina la línea: <div class="avatar-placeholder">T</div>
+    -->
+    <img src="img/logotaboo.jpg" alt="TABOO Colima" class="avatar" />
+    <!-- <div class="avatar-placeholder">T</div> -->
+  </div>
+
+  <h1 class="brand">TABOO Colima</h1>
+  <p class="tagline">· free love boutique ·</p>
+  <p class="address">
+    📍 H. Ayuntamiento 605-int. 4<br/>
+    Real Bugambilias, 28979<br/>
+    Cdad. de Villa de Álvarez, Col.
+  </p>
+
+  <div class="divider"></div>
+
+  <div class="links">
+
+    <a class="btn" href="https://wa.me/5213121804488" target="_blank" rel="noopener">
+      <span class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </span>
+      <span class="btn-label">WhatsApp</span>
+    </a>
+
+    <a class="btn" href="https://www.youtube.com/@taboofreeloveboutique2917" target="_blank" rel="noopener">
+      <span class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      </span>
+      <span class="btn-label">YouTube</span>
+    </a>
+
+    <a class="btn" href="https://taboo.mx/" target="_blank" rel="noopener">
+      <span class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+      </span>
+      <span class="btn-label">Página Web</span>
+    </a>
+
+    <a class="btn" href="https://maps.app.goo.gl/659dkNsjmFQ8vCou8" target="_blank" rel="noopener">
+      <span class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+          <circle cx="12" cy="9" r="2.5"/>
+        </svg>
+      </span>
+      <span class="btn-label">Cómo llegar</span>
+    </a>
+
+    <a class="btn btn-catalog" href="img/CATALOGO-TABOO.pdf" target="_blank" rel="noopener">
+      <span class="btn-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+      </span>
+      <span class="btn-label">Catálogo de Productos</span>
+    </a>
+
+  </div>
+
+  <div class="footer-ornament">
+    <div class="footer-line"></div>
+    <span class="footer-curl">ℰ</span>
+  </div>
+
+  <p class="footer-text">taboo colima &nbsp;·&nbsp; free love boutique</p>
+
+</div>
+</body>
+</html>
